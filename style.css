@@ -1,0 +1,373 @@
+/* Base Reset and Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Stars Canvas */
+#starsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Audio Control Button */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.music-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Page Wrapper / Container */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+/* Story Sections */
+.story-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s cubic-bezier(0.42, 0, 0.58, 1), 
+                visibility 1.2s cubic-bezier(0.42, 0, 0.58, 1);
+    padding: 20px;
+}
+
+.story-section.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Contents Wrapper */
+.content {
+    width: 100%;
+    max-width: 580px; /* Highly optimized layout width for iPads & Tablets */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Updated Image Wrapper to auto-fit and prevent cropping */
+.image-wrapper {
+    width: 100%;
+    /* Limit the height on iPad/tablet screens so they don't overflow the screen */
+    height: 50vh; 
+    max-height: 500px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    background-color: #0c0c0c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Smart fit: portrait images will scale to height, landscape will scale to width */
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    /* This 'contain' property makes sure the whole photo fits inside the container without being cropped! */
+    object-fit: contain; 
+    display: block;
+    transform: scale(1.03);
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.story-section.active .image-wrapper img {
+    transform: scale(1);
+}
+/* Typography elements mimicking Dark Apple styling */
+.landing-title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    background: linear-gradient(180deg, #ffffff 0%, #a1a1a1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.landing-subtitle {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+}
+
+.landing-text {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 32px;
+}
+
+.story-heading {
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.story-caption {
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 10px;
+    margin-bottom: 24px;
+    max-width: 90%;
+}
+
+/* Apple Buttons & Navigation Controls */
+.apple-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 24px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.apple-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-controls {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.restart-btn {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.02);
+}
+
+/* Letter Section Styling */
+.letter-content {
+    max-width: 620px;
+}
+
+.letter-box {
+    background: rgba(18, 18, 18, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 28px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    max-height: 55vh;
+    overflow-y: auto;
+    margin-bottom: 24px;
+    text-align: left;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom Scrollbar for Letter */
+.letter-box::-webkit-scrollbar {
+    width: 6px;
+}
+.letter-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+.letter-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+.letter-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.01em;
+    white-space: pre-line; /* preserves new lines correctly */
+}
+
+/* Ending Section Styling */
+.ending-content {
+    max-width: 540px;
+}
+
+.ending-image {
+    height: 38vh;
+    max-height: 380px;
+}
+
+
+.ending-large-text {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    background: linear-gradient(180deg, #ffffff 0%, #9b9b9b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ending-small-text {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 300;
+    margin-bottom: 16px;
+}
+
+.signature {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #ff4d6d;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* --- IPAD & RESPONSIVE BREAKPOINTS --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    /* Optimizing for iPads */
+    .content {
+        max-width: 520px;
+    }
+    .image-wrapper {
+        max-height: 48vh;
+    }
+    .letter-box {
+        max-height: 50vh;
+        padding: 32px;
+    }
+    .landing-title {
+        font-size: 2.6rem;
+    }
+    .story-heading {
+        font-size: 1.8rem;
+    }
+    .story-caption {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Mobile Devices */
+    .content {
+        max-width: 100%;
+    }
+    .image-wrapper {
+        max-height: 40vh;
+    }
+    .landing-title {
+        font-size: 1.9rem;
+    }
+    .story-heading {
+        font-size: 1.4rem;
+    }
+    .story-caption {
+        font-size: 1.1rem;
+    }
+    .letter-box {
+        max-height: 48vh;
+        padding: 20px;
+    }
+    .letter-text {
+        font-size: 0.95rem;
+    }
+}
+
+/* Apple-style Smooth Entrance Fade */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.story-section.active .content {
+    animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}

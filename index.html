@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pretty Sheene ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Apple SF Pro Font Style Lookalike -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Starry Background Canvas -->
+    <canvas id="starsCanvas"></canvas>
+
+    <!-- Music / Audio Toggle (Optional but classic for love websites) -->
+    <button id="musicToggle" class="music-btn" aria-label="Toggle Music">🎵</button>
+    <audio id="bgMusic" loop src="background-romance.mp3"></audio>
+    <div class="container">
+        <!-- Landing Section (Screen 0) -->
+        <section id="section-0" class="story-section active">
+            <div class="content fade-in">
+                <h1 class="landing-title">For Pretty Sheene ❤️</h1>
+                <p class="landing-subtitle">Hi, Adi.</p>
+                <p class="landing-text">I made something for you.</p>
+                <button class="apple-btn" onclick="nextSection()">Open ❤️</button>
+            </div>
+        </section>
+
+        <!-- Story Sections (Screens 1-8) -->
+        <!-- Section 1 -->
+        <section id="section-1" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/1.jpg" alt="1.jpg" onerror="this.src='https://picsum.photos/800/1000?random=1'">
+                </div>
+                <h2 class="story-heading">Happy 56th Monthsary ❤️</h2>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="section-2" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/2.jpg" alt="2.jpg" onerror="this.src='https://picsum.photos/800/1000?random=2'">
+                </div>
+                <p class="story-caption">Finally seeing each other in person felt unreal.</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="section-3" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/3.jpg" alt="3.jpg" onerror="this.src='https://picsum.photos/800/1000?random=3'">
+                </div>
+                <p class="story-caption">A touch that feels like home.</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="section-4" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/4.jpg" alt="4.jpg" onerror="this.src='https://picsum.photos/800/1000?random=4'">
+                </div>
+                <p class="story-caption">Together is my favorite place to be.</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="section-5" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/5.jpg" alt="5.jpg" onerror="this.src='https://picsum.photos/800/1000?random=5'">
+                </div>
+                <p class="story-caption">My person.</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6 -->
+        <section id="section-6" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/6.jpg" alt="6.jpg" onerror="this.src='https://picsum.photos/800/1000?random=6'">
+                </div>
+                <p class="story-caption">My favorite smile.</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7 -->
+        <section id="section-7" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/7.jpg" alt="7.jpg" onerror="this.src='https://picsum.photos/800/1000?random=7'">
+                </div>
+                <p class="story-caption">🥰</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8 -->
+        <section id="section-8" class="story-section">
+            <div class="content">
+                <div class="image-wrapper">
+                    <img src="images/8.jpg" alt="8.jpg" onerror="this.src='https://picsum.photos/800/1000?random=8'">
+                </div>
+                <p class="story-caption">LDR moments.</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Read my letter ❤️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter Section (Screen 9) -->
+        <section id="section-9" class="story-section">
+            <div class="content letter-content">
+                <div class="letter-box">
+                    <p class="letter-text">Happy 56th Monthsary to us Adi! I hope this small gift made you smile and feel my love for you, I just came up with this idea ganiha and thought, why not kaya no so gi try ko if kaya ba nako ma pull off and I did! HAHAHA (wala kaayo koy hanaw sa coding and all these shi so nag pa help ko kay my boy chatgpt and gemini big big shoutouts HAHAHAHA). Anyways, thank you for staying with me even tho grabe na ka lisod sa kinabuhi and still believing and supporting me sa mga bagay-bagay. Thank you sa imong pagsabot bahalag grabe ko ka sungogan to the point na mag crashout na ka sa akoa. Thank sa tanan tanan, Adi. Always remember nga naa rako always magsuporta saimong mga gusto sa kinabuhi and I'm so proud sa imong mga achievements sa life mapa big or small wins proud kaayo ko sa imoa and I hope mag continue na imong consistency hantod ma successful naka. Mao lang cguro and HAPPYYY HAPPPYY 4 YEARS AND 8 MONTHS TO USSS!! See you soonest, Adi!! I miss you so much :< Pray lang ta always, matagaan ra tag higayon ni Lord sooonesttt!!. I LOVEE YOU SO MUCHHH!! AND HAPPPYYY MONTHSARYYY!!</p>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Back</button>
+                    <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ending Section (Screen 10) -->
+        <section id="section-10" class="story-section">
+            <div class="content ending-content">
+                <div class="image-wrapper ending-image">
+                    <img src="images/9.jpg" alt="9.jpg" onerror="this.src='https://picsum.photos/800/1000?random=9'">
+                </div>
+                <h1 class="ending-large-text">Still my favorite person.</h1>
+                <p class="ending-small-text">Happy 56th Monthsary ❤️</p>
+                <p class="signature">— Peter Damian</p>
+                <div class="nav-controls">
+                    <button class="nav-btn prev-btn" onclick="prevSection()">← Read Letter Again</button>
+                    <button class="nav-btn restart-btn" onclick="restartStory()">Restart Story 🔁</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
